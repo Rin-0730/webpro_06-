@@ -1,0 +1,8 @@
+{
+  "name": "spring-sweets-memory",
+  "version": "1.0.0",
+  "description": "春休みに作ったお菓子の記録サイト",
+  "main": "app.js",
+  "scripts": {"start": "node app.js"},
+  "dependencies": {"ejs": "^3.1.10", "express": "^4.21.2"}
+}

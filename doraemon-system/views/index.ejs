@@ -1,24 +1,201 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ひみつ道具管理システム</title>
+    <title>ひみつ道具図鑑</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: #eaf8ff;
+            color: #34495e;
+        }
+
+        header {
+            text-align: center;
+            padding: 65px 20px 55px;
+            background: #8edcff;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 8px solid #ffffff;
+        }
+
+        header h1 {
+            font-size: 42px;
+            color: #ffffff;
+            margin: 0;
+            font-weight: 800;
+            text-shadow: 3px 3px 0 #55a9d2;
+        }
+
+        header p {
+            font-size: 16px;
+            color: #ffffff;
+            margin-top: 15px;
+            font-weight: 700;
+        }
+
+        .decoration {
+            position: absolute;
+            font-size: 35px;
+        }
+
+        .star1 {
+            top: 25px;
+            left: 12%;
+        }
+
+        .star2 {
+            bottom: 25px;
+            right: 15%;
+        }
+
+        .star3 {
+            top: 30px;
+            right: 12%;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 45px 25px 70px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 35px;
+            color: #398db8;
+        }
+
+        .tool-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .tool-card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 25px;
+            text-align: center;
+            text-decoration: none;
+            color: #34495e;
+            border: 4px solid #ffffff;
+            box-shadow: 0 6px 0 #c8e8f7;
+            transition: 0.2s;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 0 #c8e8f7;
+            border-color: #ffe28a;
+        }
+
+        .tool-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .tool-card h3 {
+            font-size: 22px;
+            margin: 5px 0;
+            color: #398db8;
+        }
+
+        .number {
+            display: inline-block;
+            background: #fff0a8;
+            color: #9b7415;
+            border-radius: 20px;
+            padding: 5px 15px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #8edcff;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        @media (max-width: 650px) {
+            header h1 {
+                font-size: 30px;
+            }
+
+            .tool-list {
+                grid-template-columns: 1fr;
+            }
+
+            .tool-card img {
+                height: 230px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1>ひみつ道具管理システム</h1>
 
-    <h2>ひみつ道具一覧</h2>
+    <header>
+        <span class="decoration star1">⭐</span>
+        <span class="decoration star2">✨</span>
+        <span class="decoration star3">⭐</span>
 
-    <ul>
-        <% tools.forEach(function(tool) { %>
-            <li>
-                <a href="/tools/<%= tool.id %>">
-                    <%= tool.name %>
+        <h1>ひみつ道具図鑑</h1>
+        <p>未来の世界からやってきた、ふしぎな道具たち！</p>
+    </header>
+
+    <main>
+        <h2 class="section-title">🌟 ひみつ道具一覧 🌟</h2>
+
+        <div class="tool-list">
+            <% tools.forEach(function(tool) { %>
+                <a class="tool-card" href="/tools/<%= tool.id %>">
+
+                    <span class="number">NO. <%= tool.id %></span>
+
+                    <img
+                        src="/images/<%= [
+                            'dokodemo_door.png',
+                            'big_light.png',
+                            'ankipan.png',
+                            'honyaku_konnyaku.png',
+                            'time_machine.png',
+                            'gourmet_tablecloth.png',
+                            'bunshin_hammer.png',
+                            'toriyose_bag.png',
+                            'mirai_checkbook.png',
+                            'dictator_switch.png'
+                        ][tool.id - 1] %>"
+                        alt="<%= tool.name %>"
+                    >
+
+                    <h3><%= tool.name %></h3>
+
                 </a>
-            </li>
-        <% }); %>
-    </ul>
+            <% }); %>
+        </div>
+    </main>
+
+    <footer>
+        ひみつ道具図鑑
+    </footer>
+
 </body>
 </html>

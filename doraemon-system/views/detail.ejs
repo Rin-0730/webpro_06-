@@ -1,16 +1,210 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= tool.name %> - ひみつ道具管理システム</title>
+    <title><%= tool.name %> - ひみつ道具図鑑</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: #eaf8ff;
+            color: #34495e;
+        }
+
+        header {
+            text-align: center;
+            padding: 45px 20px;
+            background: #8edcff;
+            border-bottom: 8px solid #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header h1 {
+            font-size: 38px;
+            color: #ffffff;
+            margin: 0;
+            font-weight: 800;
+            text-shadow: 3px 3px 0 #55a9d2;
+        }
+
+        header p {
+            color: #ffffff;
+            font-weight: 700;
+            margin: 12px 0 0;
+        }
+
+        .decoration {
+            position: absolute;
+            font-size: 30px;
+        }
+
+        .star1 {
+            top: 20px;
+            left: 12%;
+        }
+
+        .star2 {
+            bottom: 15px;
+            right: 13%;
+        }
+
+        main {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 45px 25px 65px;
+        }
+
+        .image-card {
+            background: #ffffff;
+            border-radius: 25px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 6px 0 #c8e8f7;
+            margin-bottom: 30px;
+        }
+
+        /* 画像のサイズを調整 */
+        .image-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .info-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 25px 30px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 0 #c8e8f7;
+        }
+
+        .info-card h2 {
+            font-size: 25px;
+            color: #398db8;
+            margin: 0 0 12px;
+        }
+
+        .info-card p {
+            font-size: 19px;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        .back-button {
+            display: block;
+            width: fit-content;
+            margin: 40px auto 0;
+            padding: 15px 35px;
+            background: #ffcf58;
+            color: #76551a;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 800;
+            border-radius: 30px;
+            box-shadow: 0 5px 0 #e9ae37;
+            transition: 0.2s;
+        }
+
+        .back-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 0 #e9ae37;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #8edcff;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        @media (max-width: 650px) {
+            header h1 {
+                font-size: 28px;
+            }
+
+            .image-card img {
+                height: 300px;
+            }
+
+            .info-card p {
+                font-size: 17px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <h1><%= tool.name %></h1>
 
-    <h2>この道具について</h2>
-    <p><%= tool.description %></p>
+    <header>
+        <span class="decoration star1">⭐</span>
+        <span class="decoration star2">✨</span>
 
-    <a href="/">ひみつ道具一覧に戻る</a>
+        <h1><%= tool.name %></h1>
+        <p>ひみつ道具図鑑</p>
+    </header>
+
+    <main>
+
+        <%
+            const imageFiles = {
+                'どこでもドア': 'dokodemo_door.png',
+                'ビッグライト': 'big_light.png',
+                'アンキパン': 'ankipan.png',
+                'ほんやくコンニャク': 'honyaku_konnyaku.png',
+                'タイムマシン': 'time_machine.png',
+                'グルメテーブルかけ': 'gourmet_tablecloth.png',
+                '分身ハンマー': 'bunshin_hammer.png',
+                '取り寄せバッグ': 'toriyose_bag.png',
+                '未来小切手帳': 'mirai_checkbook.png',
+                '独裁スイッチ': 'dictator_switch.png'
+            };
+
+            const imageFile = imageFiles[tool.name];
+        %>
+
+        <% if (imageFile) { %>
+            <div class="image-card">
+                <img
+                    src="/images/<%= imageFile %>"
+                    alt="<%= tool.name %>のイラスト"
+                >
+            </div>
+        <% } %>
+
+        <section class="info-card">
+            <h2>📖 道具の説明</h2>
+            <p><%= tool.description %></p>
+        </section>
+
+        <section class="info-card">
+            <h2>💡 道具の使い方</h2>
+            <p><%= tool.usage %></p>
+        </section>
+
+        <a class="back-button" href="/">
+            ★ ひみつ道具一覧に戻る
+        </a>
+
+    </main>
+
+    <footer>
+        ひみつ道具図鑑
+    </footer>
+
 </body>
 </html>
