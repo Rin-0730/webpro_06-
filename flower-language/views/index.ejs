@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>花言葉図鑑</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>花言葉図鑑</h1>
+    <p>花の名前から、その花に込められた意味を見つけましょう。</p>
+  </header>
+  <main>
+    <section class="flower-list">
+      <h2>花の一覧</h2>
+      <div class="flower-grid">
+        <% flowers.forEach(flower => { %>
+          <a class="flower-name-card" href="/flowers/<%= flower.id %>">
+            <%= flower.name %>
+          </a>
+        <% }); %>
+      </div>
+    </section>
+  </main>
+  <footer><p>花言葉図鑑</p></footer>
+</body>
+</html>

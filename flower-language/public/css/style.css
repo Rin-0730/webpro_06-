@@ -1,0 +1,253 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 10% 15%, #FCECF0 0, transparent 25%),
+    radial-gradient(circle at 90% 80%, #EDE8F6 0, transparent 25%),
+    #F8F5EC;
+  color: #5C5A50;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+
+/* ヘッダー */
+header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #F5E1E7, #E4EBDD, #EAE3F2);
+  text-align: center;
+  padding: 48px 20px;
+  border-bottom: 3px solid #FFFFFF;
+}
+
+header::before,
+header::after {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 58px;
+  content: "✿";
+}
+
+header::before {
+  top: 8px;
+  left: 8%;
+  transform: rotate(-15deg);
+}
+
+header::after {
+  right: 8%;
+  bottom: 5px;
+  transform: rotate(15deg);
+}
+
+header h1 {
+  margin: 0 0 12px;
+  color: #795B6B;
+  font-size: 32px;
+  letter-spacing: 3px;
+}
+
+header p {
+  margin: 0;
+  color: #777064;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+/* メイン */
+main {
+  max-width: 950px;
+  margin: 45px auto;
+  padding: 0 20px;
+}
+
+h2 {
+  text-align: center;
+  color: #806477;
+  margin-bottom: 32px;
+  font-size: 25px;
+}
+
+/* 花の一覧 */
+.flower-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.flower-name-card {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #F0DDE3;
+  border-radius: 22px;
+  color: #745B69;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  box-shadow: 0 5px 14px rgba(150, 120, 130, 0.08);
+  transition: 0.25s;
+}
+
+.flower-name-card::before {
+  content: "✿";
+  position: absolute;
+  top: 8px;
+  left: 13px;
+  color: #E8B8C7;
+  font-size: 17px;
+}
+
+.flower-name-card:hover {
+  background: #FCEBF0;
+  border-color: #E8B8C7;
+  color: #9A647D;
+  transform: translateY(-5px);
+  box-shadow: 0 9px 18px rgba(150, 120, 130, 0.15);
+}
+
+/* 花の詳細 */
+.flower-detail {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 35px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid #F0E4E8;
+  border-radius: 28px;
+  box-shadow: 0 8px 25px rgba(130, 110, 120, 0.1);
+}
+
+.flower-detail h2 {
+  font-size: 29px;
+  margin-top: 0;
+  color: #916A7D;
+}
+
+.flower-image {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  max-height: 320px;
+  object-fit: contain;
+  margin: 0 auto 30px;
+  border-radius: 20px;
+  background-color: #FAF7F1;
+}
+
+.detail-information {
+  background: linear-gradient(135deg, #FBF0F2, #F5F0F8);
+  padding: 24px;
+  border-radius: 20px;
+}
+
+.detail-information h3 {
+  color: #98758A;
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+
+.detail-information p {
+  line-height: 1.9;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* 開花時期 */
+.flowering-period {
+  margin-top: 25px;
+  padding: 20px;
+  background: #EAF0E5;
+  border: 1px solid #D8E4D0;
+  border-radius: 18px;
+}
+
+.flowering-period summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: #63785D;
+  padding: 3px;
+}
+
+.flowering-period summary:hover {
+  color: #A4778A;
+}
+
+.flowering-period p {
+  margin-bottom: 0;
+  padding-top: 12px;
+  color: #687461;
+  line-height: 1.8;
+}
+
+/* 一覧に戻るボタン */
+.back-button {
+  display: block;
+  width: fit-content;
+  margin: 30px auto 0;
+  padding: 13px 30px;
+  background: linear-gradient(135deg, #E8DCEB, #F3DDE4);
+  border: 1px solid #E8D2DF;
+  border-radius: 30px;
+  color: #765C70;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.back-button:hover {
+  background: #E8D3E2;
+  transform: translateY(-2px);
+}
+
+/* フッター */
+footer {
+  margin-top: 65px;
+  padding: 25px 20px;
+  background: linear-gradient(135deg, #E5EBDD, #F3E3E9);
+  text-align: center;
+  color: #6D7563;
+  font-size: 14px;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 650px) {
+  header {
+    padding: 38px 15px;
+  }
+
+  header h1 {
+    font-size: 25px;
+  }
+
+  header::before,
+  header::after {
+    font-size: 38px;
+  }
+
+  .flower-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .flower-name-card {
+    min-height: 85px;
+    padding: 15px;
+    font-size: 16px;
+  }
+
+  .flower-detail {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .flower-grid {
+    grid-template-columns: 1fr;
+  }
+}

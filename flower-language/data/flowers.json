@@ -1,0 +1,12 @@
+[
+  {"id":1,"name":"バラ","image":"rose.png","language":"愛・美","floweringMonths":"5月〜11月","description":"美しい花びらと豊かな香りが特徴の花です。"},
+  {"id":2,"name":"チューリップ","image":"tulip.png","language":"思いやり","floweringMonths":"3月〜5月","description":"春を代表する花の一つで、さまざまな色の花を咲かせます。"},
+  {"id":3,"name":"ヒマワリ","image":"sunflower.png","language":"あなただけを見つめる","floweringMonths":"7月〜9月","description":"太陽を思わせる大きな黄色い花が特徴です。"},
+  {"id":4,"name":"サクラ","image":"cherry-blossom.png","language":"精神の美","floweringMonths":"3月〜4月","description":"春に淡いピンクや白色の花を咲かせる樹木です。"},
+  {"id":5,"name":"アジサイ","image":"hydrangea.png","language":"移り気","floweringMonths":"6月〜7月","description":"小さな花が集まって丸い形を作る、梅雨の時期を代表する花です。"},
+  {"id":6,"name":"コスモス","image":"cosmos.png","language":"調和","floweringMonths":"9月〜11月","description":"細い茎と繊細な花びらが特徴で、秋によく見られる花です。"},
+  {"id":7,"name":"カーネーション","image":"carnation.png","language":"無垢で深い愛","floweringMonths":"4月〜6月","description":"幾重にも重なったフリルのような花びらが特徴です。"},
+  {"id":8,"name":"スズラン","image":"lily-of-the-valley.png","language":"再び幸せが訪れる","floweringMonths":"4月〜5月","description":"小さな鈴のような白い花を下向きに咲かせます。"},
+  {"id":9,"name":"ガーベラ","image":"gerbera.png","language":"希望","floweringMonths":"4月〜6月・10月〜11月","description":"明るい色と放射状に広がる花びらが特徴です。"},
+  {"id":10,"name":"ラベンダー","image":"lavender.png","language":"沈黙・期待","floweringMonths":"5月〜7月","description":"紫色の小さな花と、爽やかな香りが特徴です。"}
+]
