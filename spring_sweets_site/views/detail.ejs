@@ -9,11 +9,16 @@
 </head>
 <body>
   <header class="detail-header">
-    <a class="back-link" href="/">← お菓子一覧に戻る</a>
+    <a class="back-link" href="/">
+      <span class="back-icon">←</span>
+      お菓子一覧に戻る
+    </a>
+
     <p class="eyebrow">SWEET <%= String(sweet.id).padStart(2, '0') %></p>
     <h1><%= sweet.name %></h1>
     <p class="intro"><%= sweet.description %></p>
   </header>
+
   <main class="container detail-container">
     <section class="photo-section">
       <h2 class="section-title">写真</h2>
@@ -33,24 +38,40 @@
       <h2 class="section-title">材料</h2>
       <ul class="ingredient-list">
         <% sweet.ingredients.forEach(item => { %>
-          <li><span><%= item.name %></span><strong><%= item.amount %></strong></li>
+          <li><%= item %></li>
         <% }) %>
       </ul>
     </section>
 
     <section class="content-section">
       <button class="recipe-toggle" id="recipeToggle" aria-expanded="false" aria-controls="recipeSteps">
-        <span>作り方を見る</span><span class="toggle-mark">＋</span>
+        <span>作り方を見る</span>
+        <span class="toggle-mark">＋</span>
       </button>
+
       <div class="recipe-panel" id="recipeSteps" hidden>
         <ol class="steps-list">
-          <% sweet.steps.forEach(step => { %><li><%= step %></li><% }) %>
+          <% sweet.steps.forEach(step => { %>
+            <li><%= step %></li>
+          <% }) %>
         </ol>
-        <% if (sweet.note) { %><p class="recipe-note"><strong>ポイント：</strong><%= sweet.note %></p><% } %>
-        <% if (sweet.source) { %><p class="source-link">参考レシピ：<a href="<%= sweet.source %>" target="_blank" rel="noopener noreferrer">レシピページを開く</a></p><% } %>
+
+        <% if (sweet.notes) { %>
+          <p class="recipe-note"><strong>ポイント：</strong><%= sweet.notes %></p>
+        <% } %>
       </div>
     </section>
+
+    <div class="back-button-area">
+      <a class="back-button" href="/">
+        <span class="back-icon">←</span>
+        お菓子一覧に戻る
+      </a>
+    </div>
   </main>
-  <footer><a href="/">お菓子一覧へ戻る</a></footer>
+
+  <footer>
+    <a href="/">お菓子一覧へ戻る</a>
+  </footer>
 </body>
 </html>
