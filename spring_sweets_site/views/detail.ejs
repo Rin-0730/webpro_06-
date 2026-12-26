@@ -1,77 +1,100 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= sweet.name %> | 春休みのお菓子作り</title>
-  <link rel="stylesheet" href="/css/style.css">
-  <script src="/js/detail.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= sweet.name %> | 春休みのお菓子作り</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/detail.js" defer></script>
 </head>
 <body>
-  <header class="detail-header">
-    <a class="back-link" href="/">
-      <span class="back-icon">←</span>
-      お菓子一覧に戻る
-    </a>
+    <header class="detail-header">
+        <a class="back-link" href="/">
+            <span class="back-icon">←</span>
+            お菓子一覧に戻る
+        </a>
 
-    <p class="eyebrow">SWEET <%= String(sweet.id).padStart(2, '0') %></p>
-    <h1><%= sweet.name %></h1>
-    <p class="intro"><%= sweet.description %></p>
-  </header>
+        <p class="eyebrow">SWEET <%= String(sweet.id).padStart(2, '0') %></p>
+        <h1><%= sweet.name %></h1>
+        <p class="intro"><%= sweet.description %></p>
+    </header>
 
-  <main class="container detail-container">
-    <section class="photo-section">
-      <h2 class="section-title">写真</h2>
-      <div class="photo-grid <%= sweet.photos.length > 1 ? 'multiple' : '' %>">
-        <% sweet.photos.forEach((photo, index) => { %>
-          <figure class="sweet-photo">
-            <img src="/images/<%= encodeURIComponent(photo) %>" alt="<%= sweet.name %>の写真">
-            <% if (sweet.photoCaptions && sweet.photoCaptions[index]) { %>
-              <figcaption><%= sweet.photoCaptions[index] %></figcaption>
-            <% } %>
-          </figure>
-        <% }) %>
-      </div>
-    </section>
+    <main class="container detail-container">
+        <section class="photo-section">
+            <h2 class="section-title">写真</h2>
+            <div class="photo-grid <%= sweet.photos.length > 1 ? 'multiple' : '' %>">
+                <% sweet.photos.forEach((photo, index) => { %>
+                    <figure class="sweet-photo">
+                        <img src="/images/<%= encodeURIComponent(photo) %>"
+                             alt="<%= sweet.name %>の写真">
+                        <% if (sweet.photoCaptions && sweet.photoCaptions[index]) { %>
+                            <figcaption><%= sweet.photoCaptions[index] %></figcaption>
+                        <% } %>
+                    </figure>
+                <% }) %>
+            </div>
+        </section>
 
-    <section class="content-section">
-      <h2 class="section-title">材料</h2>
-      <ul class="ingredient-list">
-        <% sweet.ingredients.forEach(item => { %>
-          <li><%= item %></li>
-        <% }) %>
-      </ul>
-    </section>
+        <section class="content-section">
+            <h2 class="section-title">材料</h2>
+            <ul class="ingredient-list">
+                <% sweet.ingredients.forEach(item => { %>
+                    <li><%= item %></li>
+                <% }) %>
+            </ul>
+        </section>
 
-    <section class="content-section">
-      <button class="recipe-toggle" id="recipeToggle" aria-expanded="false" aria-controls="recipeSteps">
-        <span>作り方を見る</span>
-        <span class="toggle-mark">＋</span>
-      </button>
+        <section class="content-section">
+            <button class="recipe-toggle" id="recipeToggle"
+                    aria-expanded="false" aria-controls="recipeSteps">
+                <span>作り方を見る</span>
+                <span class="toggle-mark">＋</span>
+            </button>
 
-      <div class="recipe-panel" id="recipeSteps" hidden>
-        <ol class="steps-list">
-          <% sweet.steps.forEach(step => { %>
-            <li><%= step %></li>
-          <% }) %>
-        </ol>
+            <div class="recipe-panel" id="recipeSteps" hidden>
+                <ol class="steps-list">
+                    <% sweet.steps.forEach(step => { %>
+                        <li><%= step %></li>
+                    <% }) %>
+                </ol>
 
-        <% if (sweet.notes) { %>
-          <p class="recipe-note"><strong>ポイント：</strong><%= sweet.notes %></p>
-        <% } %>
-      </div>
-    </section>
+                <% if (sweet.notes) { %>
+                    <p class="recipe-note">
+                        <strong>ポイント：</strong><%= sweet.notes %>
+                    </p>
+                <% } %>
+            </div>
+        </section>
 
-    <div class="back-button-area">
-      <a class="back-button" href="/">
-        <span class="back-icon">←</span>
-        お菓子一覧に戻る
-      </a>
-    </div>
-  </main>
+        <section class="content-section">
+            <h2 class="section-title">登録内容の管理</h2>
 
-  <footer>
-    <a href="/">お菓子一覧へ戻る</a>
-  </footer>
+            <div class="form-actions">
+                <a class="primary-button"
+                   href="/sweet/<%= sweet.id %>/edit">
+                    このお菓子を編集する
+                </a>
+
+                <form action="/sweet/<%= sweet.id %>/delete"
+                      method="POST"
+                      onsubmit="return confirm('このお菓子を削除してもよろしいですか？');">
+                    <button class="danger-button" type="submit">
+                        このお菓子を削除する
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <div class="back-button-area">
+            <a class="back-button" href="/">
+                <span class="back-icon">←</span>
+                お菓子一覧に戻る
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <a href="/">お菓子一覧へ戻る</a>
+    </footer>
 </body>
 </html>

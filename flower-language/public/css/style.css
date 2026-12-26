@@ -1,253 +1,287 @@
+/* 全体 */
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  background:
-    radial-gradient(circle at 10% 15%, #FCECF0 0, transparent 25%),
-    radial-gradient(circle at 90% 80%, #EDE8F6 0, transparent 25%),
-    #F8F5EC;
-  color: #5C5A50;
-  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    margin: 0;
+    background: #F8F5EC;
+    color: #5C5A50;
+    font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN",
+                 Meiryo, sans-serif;
+    line-height: 1.8;
 }
 
 /* ヘッダー */
 header {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(135deg, #F5E1E7, #E4EBDD, #EAE3F2);
-  text-align: center;
-  padding: 48px 20px;
-  border-bottom: 3px solid #FFFFFF;
-}
-
-header::before,
-header::after {
-  position: absolute;
-  color: rgba(255, 255, 255, 0.65);
-  font-size: 58px;
-  content: "✿";
-}
-
-header::before {
-  top: 8px;
-  left: 8%;
-  transform: rotate(-15deg);
-}
-
-header::after {
-  right: 8%;
-  bottom: 5px;
-  transform: rotate(15deg);
+    padding: 38px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #DCE8D5, #F4DDE3, #E8E1F1);
+    color: #665B61;
 }
 
 header h1 {
-  margin: 0 0 12px;
-  color: #795B6B;
-  font-size: 32px;
-  letter-spacing: 3px;
+    margin: 0 0 10px;
+    font-size: 32px;
+    letter-spacing: 0.08em;
 }
 
 header p {
-  margin: 0;
-  color: #777064;
-  font-size: 15px;
-  letter-spacing: 1px;
+    margin: 0;
+    font-size: 14px;
 }
 
 /* メイン */
 main {
-  max-width: 950px;
-  margin: 45px auto;
-  padding: 0 20px;
+    width: min(1100px, 92%);
+    margin: 45px auto;
 }
 
-h2 {
-  text-align: center;
-  color: #806477;
-  margin-bottom: 32px;
-  font-size: 25px;
+/* 花一覧 */
+.flower-list h2 {
+    margin-bottom: 25px;
+    color: #776B62;
+    text-align: center;
 }
 
-/* 花の一覧 */
 .flower-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
 }
 
 .flower-name-card {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100px;
-  padding: 20px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 2px solid #F0DDE3;
-  border-radius: 22px;
-  color: #745B69;
-  text-decoration: none;
-  font-size: 18px;
-  font-weight: bold;
-  box-shadow: 0 5px 14px rgba(150, 120, 130, 0.08);
-  transition: 0.25s;
-}
-
-.flower-name-card::before {
-  content: "✿";
-  position: absolute;
-  top: 8px;
-  left: 13px;
-  color: #E8B8C7;
-  font-size: 17px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 125px;
+    padding: 25px;
+    background: linear-gradient(145deg, #FFFFFF, #F8E9ED);
+    border: 1px solid #EADCE0;
+    border-radius: 20px;
+    color: #806477;
+    font-size: 19px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(120, 100, 100, 0.08);
+    transition: 0.25s;
 }
 
 .flower-name-card:hover {
-  background: #FCEBF0;
-  border-color: #E8B8C7;
-  color: #9A647D;
-  transform: translateY(-5px);
-  box-shadow: 0 9px 18px rgba(150, 120, 130, 0.15);
+    transform: translateY(-5px);
+    box-shadow: 0 9px 20px rgba(120, 100, 100, 0.15);
+    background: #F4DDE3;
 }
 
 /* 花の詳細 */
 .flower-detail {
-  max-width: 650px;
-  margin: 0 auto;
-  padding: 35px;
-  background: rgba(255, 255, 255, 0.94);
-  border: 2px solid #F0E4E8;
-  border-radius: 28px;
-  box-shadow: 0 8px 25px rgba(130, 110, 120, 0.1);
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 35px;
+    background: #FFFFFF;
+    border: 1px solid #E9DFD8;
+    border-radius: 24px;
+    box-shadow: 0 8px 25px rgba(100, 90, 80, 0.08);
 }
 
 .flower-detail h2 {
-  font-size: 29px;
-  margin-top: 0;
-  color: #916A7D;
+    margin-top: 0;
+    color: #806477;
+    text-align: center;
+    font-size: 28px;
 }
 
 .flower-image {
-  display: block;
-  width: 100%;
-  max-width: 400px;
-  max-height: 320px;
-  object-fit: contain;
-  margin: 0 auto 30px;
-  border-radius: 20px;
-  background-color: #FAF7F1;
+    display: block;
+    width: min(100%, 360px);
+    max-height: 360px;
+    object-fit: contain;
+    margin: 25px auto 30px;
+    border-radius: 16px;
 }
 
 .detail-information {
-  background: linear-gradient(135deg, #FBF0F2, #F5F0F8);
-  padding: 24px;
-  border-radius: 20px;
+    margin: 25px 0;
+    padding: 22px 25px;
+    background: linear-gradient(135deg, #F8F0F1, #F1EEF7);
+    border-radius: 16px;
 }
 
 .detail-information h3 {
-  color: #98758A;
-  margin-bottom: 10px;
-  font-size: 19px;
+    margin: 12px 0 5px;
+    color: #806477;
 }
 
 .detail-information p {
-  line-height: 1.9;
-  margin-top: 0;
-  margin-bottom: 20px;
+    margin: 0 0 15px;
 }
 
 /* 開花時期 */
 .flowering-period {
-  margin-top: 25px;
-  padding: 20px;
-  background: #EAF0E5;
-  border: 1px solid #D8E4D0;
-  border-radius: 18px;
+    margin: 25px 0;
+    padding: 18px 22px;
+    background: #F4DDE3;
+    border: 1px solid #EBD0D8;
+    border-radius: 15px;
 }
 
 .flowering-period summary {
-  cursor: pointer;
-  font-weight: bold;
-  color: #63785D;
-  padding: 3px;
-}
-
-.flowering-period summary:hover {
-  color: #A4778A;
+    color: #805568;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 .flowering-period p {
-  margin-bottom: 0;
-  padding-top: 12px;
-  color: #687461;
-  line-height: 1.8;
+    margin-bottom: 0;
 }
 
-/* 一覧に戻るボタン */
+/* 戻る・登録ボタン */
 .back-button {
-  display: block;
-  width: fit-content;
-  margin: 30px auto 0;
-  padding: 13px 30px;
-  background: linear-gradient(135deg, #E8DCEB, #F3DDE4);
-  border: 1px solid #E8D2DF;
-  border-radius: 30px;
-  color: #765C70;
-  text-decoration: none;
-  font-weight: bold;
-  transition: 0.2s;
+    display: block;
+    width: fit-content;
+    margin: 30px auto 0;
+    padding: 13px 30px;
+    background: linear-gradient(135deg, #DCE8D5, #F4DDE3);
+    border: 1px solid #E3D4D8;
+    border-radius: 30px;
+    color: #705B66;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
 .back-button:hover {
-  background: #E8D3E2;
-  transform: translateY(-2px);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(120, 100, 100, 0.12);
+}
+
+/* 新規登録・編集フォーム */
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #806477;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    background: #FAF7F8;
+    border: 1px solid #E8D2DF;
+    border-radius: 12px;
+    color: #5C5A50;
+    font: inherit;
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: 2px solid #E8B8C7;
+    border-color: #C99BAE;
+}
+
+.form-group p {
+    color: #888074;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* 操作ボタン */
+.flower-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin: 25px 0;
+}
+
+.flower-actions .back-button {
+    margin: 0;
+}
+
+.flower-actions form {
+    margin: 0;
+}
+
+.delete-button {
+    display: block;
+    padding: 13px 30px;
+    background: linear-gradient(135deg, #E9C5CC, #E8D2DF);
+    border: 1px solid #DDBAC5;
+    border-radius: 30px;
+    color: #805568;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delete-button:hover {
+    background: #E5B8C4;
+    transform: translateY(-2px);
 }
 
 /* フッター */
 footer {
-  margin-top: 65px;
-  padding: 25px 20px;
-  background: linear-gradient(135deg, #E5EBDD, #F3E3E9);
-  text-align: center;
-  color: #6D7563;
-  font-size: 14px;
+    margin-top: 60px;
+    padding: 22px;
+    background: #DCE8D5;
+    color: #706B60;
+    text-align: center;
+    font-size: 13px;
 }
 
-/* スマートフォン対応 */
+footer p {
+    margin: 0;
+}
+
+/* タブレット */
+@media (max-width: 850px) {
+    .flower-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* スマートフォン */
 @media (max-width: 650px) {
-  header {
-    padding: 38px 15px;
-  }
+    header h1 {
+        font-size: 25px;
+    }
 
-  header h1 {
-    font-size: 25px;
-  }
+    main {
+        margin: 25px auto;
+    }
 
-  header::before,
-  header::after {
-    font-size: 38px;
-  }
+    .flower-detail {
+        padding: 22px;
+    }
 
-  .flower-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-  }
+    .flower-actions {
+        flex-direction: column;
+    }
 
-  .flower-name-card {
-    min-height: 85px;
-    padding: 15px;
-    font-size: 16px;
-  }
-
-  .flower-detail {
-    padding: 20px;
-  }
+    .flower-actions form,
+    .flower-actions form button {
+        width: 100%;
+    }
 }
 
 @media (max-width: 380px) {
-  .flower-grid {
-    grid-template-columns: 1fr;
-  }
+    .flower-grid {
+        grid-template-columns: 1fr;
+    }
 }

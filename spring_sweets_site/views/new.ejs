@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お菓子の新規登録</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <p class="eyebrow">SWEETS MEMORIES</p>
+    <h1>新しいお菓子を登録</h1>
+    <p>春休みの思い出のお菓子を追加しましょう。</p>
+  </header>
+
+  <main class="form-container">
+    <section class="form-card">
+      <h2>お菓子の情報</h2>
+
+      <form action="/sweet" method="POST">
+
+        <div class="form-group">
+          <label for="name">お菓子の名前</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="description">紹介文</label>
+          <textarea id="description" name="description" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="photos">写真ファイル名（1行に1つ）</label>
+          <textarea id="photos" name="photos" placeholder="#8.jpeg"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="photoCaptions">写真の説明（1行に1つ）</label>
+          <textarea id="photoCaptions" name="photoCaptions"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="ingredients">材料（1行に1つ）</label>
+          <textarea id="ingredients" name="ingredients"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="steps">作り方（1行に1つ）</label>
+          <textarea id="steps" name="steps"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">補足・感想</label>
+          <textarea id="notes" name="notes"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-button">登録する</button>
+          <a href="/" class="secondary-button">一覧に戻る</a>
+        </div>
+
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>My Spring Break Sweets</p>
+  </footer>
+
+</body>
+</html>

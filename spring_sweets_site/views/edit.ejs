@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お菓子の編集</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <main class="form-container">
+    <section class="form-card">
+
+      <h1>🍓 お菓子の情報を編集 🍰</h1>
+      <p>大切なお菓子のレシピを編集しましょう ♡</p>
+
+      <form action="/sweet/<%= sweet.id %>/update" method="POST">
+
+        <div class="form-group">
+          <label for="name">🍰 お菓子の名前</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            value="<%= sweet.name %>"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="description">🍓 紹介文</label>
+          <textarea
+            id="description"
+            name="description"
+            required
+          ><%= sweet.description %></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="photos">📷 写真ファイル名（1行に1つ）</label>
+          <textarea
+            id="photos"
+            name="photos"
+          ><%= sweet.photos.join('\n') %></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="photoCaptions">💗 写真の説明（1行に1つ）</label>
+          <textarea
+            id="photoCaptions"
+            name="photoCaptions"
+          ><%= sweet.photoCaptions.join('\n') %></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="ingredients">🥣 材料（1行に1つ）</label>
+          <textarea
+            id="ingredients"
+            name="ingredients"
+          ><%= sweet.ingredients.join('\n') %></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="steps">👩‍🍳 作り方（1行に1つ）</label>
+          <textarea
+            id="steps"
+            name="steps"
+          ><%= sweet.steps.join('\n') %></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">🌷 補足・感想</label>
+          <textarea
+            id="notes"
+            name="notes"
+          ><%= sweet.notes %></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-button">
+            🍓 変更を保存する
+          </button>
+
+          <a
+            href="/sweet/<%= sweet.id %>"
+            class="secondary-button"
+          >
+            詳細画面に戻る
+          </a>
+        </div>
+
+      </form>
+    </section>
+  </main>
+
+</body>
+</html>

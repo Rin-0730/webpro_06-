@@ -1,11 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
 
 :root {
-    --ink: #3b302b;
-    --muted: #8a7770;
-    --accent: #a85f48;
-    --paper: #fffaf5;
-    --line: #eaded5;
+    --ink: #51434b;
+    --muted: #987f8b;
+    --accent: #c56f91;
+    --paper: #fff8fb;
+    --line: #f1dce6;
 }
 
 * {
@@ -27,7 +27,7 @@ a {
 .detail-header {
     padding: 76px 24px 62px;
     text-align: center;
-    background: linear-gradient(135deg, #f4e4d8, #f9eee5 55%, #efe0d5);
+    background: linear-gradient(135deg, #f8e4ed, #fff5ed 55%, #e8f5ed);
 }
 
 .eyebrow {
@@ -47,7 +47,7 @@ h1 {
 .intro {
     max-width: 720px;
     margin: 18px auto 0;
-    color: #715f57;
+    color: #806b76;
     line-height: 1.9;
 }
 
@@ -82,7 +82,7 @@ h1 {
 
 .sweet-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 25px #5c392012;
+    box-shadow: 0 10px 25px #a85f4812;
 }
 
 .card-number {
@@ -111,19 +111,19 @@ h1 {
     width: fit-content;
     margin: 0 auto 35px;
     padding: 15px 32px;
-    background: #ffb84d;
-    color: #573516;
+    background: #f5c2d5;
+    color: #754b60;
     font-size: 18px;
     font-weight: 700;
     text-decoration: none;
     border-radius: 40px;
-    box-shadow: 0 5px 0 #df9634;
+    box-shadow: 0 5px 0 #d994b2;
     transition: .2s;
 }
 
 .back-link:hover {
     transform: translateY(-4px);
-    box-shadow: 0 9px 0 #df9634;
+    box-shadow: 0 9px 0 #d994b2;
 }
 
 .back-icon {
@@ -158,7 +158,7 @@ h1 {
     max-height: 620px;
     object-fit: contain;
     border-radius: 16px;
-    background: #f1e8e1;
+    background: #f8edf1;
 }
 
 .sweet-photo figcaption {
@@ -187,7 +187,7 @@ h1 {
     justify-content: space-between;
     gap: 18px;
     padding: 15px 18px;
-    border-bottom: 1px solid #f0e8e2;
+    border-bottom: 1px solid #f5e8ee;
 }
 
 .ingredient-list li:last-child {
@@ -208,7 +208,7 @@ h1 {
     padding: 19px 20px;
     border: 0;
     border-radius: 14px;
-    background: #8d4f3d;
+    background: #d982a5;
     color: white;
     font: inherit;
     font-weight: 700;
@@ -216,7 +216,7 @@ h1 {
 }
 
 .recipe-toggle:hover {
-    background: #77402f;
+    background: #b96589;
 }
 
 .toggle-mark {
@@ -242,7 +242,7 @@ h1 {
 
 .recipe-note {
     padding: 14px 16px;
-    background: #fbf1e9;
+    background: #f0f8f2;
     border-radius: 10px;
     line-height: 1.8;
 }
@@ -269,19 +269,19 @@ h1 {
     justify-content: center;
     gap: 12px;
     padding: 15px 32px;
-    background: #ffb84d;
-    color: #573516;
+    background: #f5c2d5;
+    color: #754b60;
     font-size: 18px;
     font-weight: 700;
     text-decoration: none;
     border-radius: 40px;
-    box-shadow: 0 5px 0 #df9634;
+    box-shadow: 0 5px 0 #d994b2;
     transition: .2s;
 }
 
 .back-button:hover {
     transform: translateY(-4px);
-    box-shadow: 0 9px 0 #df9634;
+    box-shadow: 0 9px 0 #d994b2;
 }
 
 footer {
@@ -321,3 +321,345 @@ footer a {
         padding: 13px 25px;
     }
 }
+
+/* 新規登録・編集フォーム */
+.form-container {
+    max-width: 760px;
+}
+
+.form-card {
+    padding: 32px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    color: var(--ink);
+    background: #fff8fb;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+}
+
+.form-group textarea {
+    min-height: 110px;
+    line-height: 1.8;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: 2px solid #d9a0b8;
+    border-color: var(--accent);
+}
+
+.form-hint {
+    margin: 7px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.primary-button,
+.secondary-button,
+.danger-button {
+    display: inline-block;
+    padding: 13px 25px;
+    border: 0;
+    border-radius: 30px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.primary-button {
+    background: #d982a5;
+    color: white;
+}
+
+.primary-button:hover {
+    background: #b96589;
+}
+
+.secondary-button {
+    background: #f8e4ed;
+    color: #754b60;
+}
+
+.danger-button {
+    background: #c96d83;
+    color: white;
+}
+
+@media (max-width: 640px) {
+    .form-card {
+        padding: 22px 18px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions button,
+    .form-actions a {
+        text-align: center;
+    }
+}
+
+
+/* 春らしいパステルデザイン */
+body {
+    background:
+        radial-gradient(circle at 8% 12%, #fceaf1 0, transparent 22%),
+        radial-gradient(circle at 92% 35%, #eaf7ef 0, transparent 24%),
+        #fff8fb;
+}
+
+.site-header,
+.detail-header {
+    border-bottom: 6px solid #ffffff;
+}
+
+.eyebrow {
+    color: #bd6d91;
+}
+
+.sweet-card {
+    border: 2px solid #f3dce7;
+    box-shadow: 0 5px 0 #f5e6ed;
+}
+
+.sweet-card:hover {
+    border-color: #b9dfca;
+    box-shadow: 0 9px 20px #b9dfca55;
+}
+
+.sweet-card h3 {
+    color: #755968;
+}
+
+.recipe-toggle {
+    box-shadow: 0 4px 0 #b96589;
+}
+
+.primary-button,
+.secondary-button,
+.danger-button,
+.back-link,
+.back-button {
+    transition: transform .2s, box-shadow .2s, background .2s;
+}
+
+.primary-button:hover,
+.back-link:hover,
+.back-button:hover {
+    transform: translateY(-3px);
+}
+
+.form-card {
+    box-shadow: 0 5px 0 #f5e6ed;
+}
+
+.sweet-photo img {
+    background: #f8edf1;
+}
+
+footer {
+    background: #fff1f6;
+    border-top: 1px solid #f1dce6;
+}
+
+/* ===== スイーツショップ風 登録・編集画面 ===== */
+
+.form-container {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 25px;
+}
+
+.form-card {
+    position: relative;
+    overflow: hidden;
+    background: #fffdfb;
+    border: 3px solid #f5d6e1;
+    border-radius: 28px;
+    padding: 38px;
+    box-shadow: 0 8px 0 #f3dce6, 0 15px 35px #bd82951c;
+}
+
+.form-card::before {
+    content: "🍓  🧁  🍰  🍪  🍓";
+    display: block;
+    text-align: center;
+    font-size: 25px;
+    letter-spacing: 8px;
+    margin-bottom: 20px;
+}
+
+.form-card h2 {
+    text-align: center;
+    color: #bd6688;
+    font-size: 25px;
+    margin-bottom: 30px;
+}
+
+.form-card h2::after {
+    content: "♡ SWEET RECIPE ♡";
+    display: block;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #d99ab1;
+    margin-top: 9px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    padding: 18px 20px;
+    background: #fff6f8;
+    border: 1px solid #f3dce5;
+    border-radius: 18px;
+}
+
+.form-group label {
+    display: block;
+    color: #87566a;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.form-group:nth-of-type(1) label::before {
+    content: "🍓 ";
+}
+
+.form-group:nth-of-type(2) label::before {
+    content: "🍰 ";
+}
+
+.form-group:nth-of-type(3) label::before {
+    content: "📷 ";
+}
+
+.form-group:nth-of-type(4) label::before {
+    content: "🌷 ";
+}
+
+.form-group:nth-of-type(5) label::before {
+    content: "🥣 ";
+}
+
+.form-group:nth-of-type(6) label::before {
+    content: "🧁 ";
+}
+
+.form-group:nth-of-type(7) label::before {
+    content: "💌 ";
+}
+
+.form-group input,
+.form-group textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px 15px;
+    border: 2px solid #f0d5df;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #654c56;
+    font: inherit;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.form-group textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #df91ae;
+    box-shadow: 0 0 0 4px #fce8ef;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #c6a6b2;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.form-actions .primary-button {
+    background: #e88eaa;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 14px 35px;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 5px 0 #c96f8d;
+    cursor: pointer;
+}
+
+.form-actions .primary-button:hover {
+    background: #d97899;
+    transform: translateY(-2px);
+}
+
+.form-actions .secondary-button {
+    background: #e9f5e9;
+    color: #64836a;
+    border: 2px solid #cce5d0;
+    border-radius: 30px;
+    padding: 12px 25px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.form-actions .secondary-button:hover {
+    background: #d8efdc;
+}
+
+@media (max-width: 600px) {
+    .form-card {
+        padding: 22px 15px;
+    }
+
+    .form-container {
+        padding: 12px;
+    }
+
+    .form-card::before {
+        font-size: 19px;
+        letter-spacing: 3px;
+    }
+}
+

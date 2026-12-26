@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>花の情報を編集｜花言葉図鑑</title>
+  <link rel="stylesheet" href="/css/style.css">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #fff5f7, #f1fff6);
+    }
+
+    .site-header {
+      background: linear-gradient(120deg, #f8b8ce, #c9ead8);
+      color: #684958;
+      text-align: center;
+      padding: 35px 20px;
+      border-radius: 0 0 35px 35px;
+    }
+
+    .form-container {
+      max-width: 750px;
+      margin: 35px auto;
+      padding: 20px;
+    }
+
+    .form-card {
+      background: #fffdfd;
+      border: 2px solid #f4c6d6;
+      border-radius: 25px;
+      padding: 35px;
+      box-shadow: 0 8px 25px rgba(190, 130, 155, 0.15);
+    }
+
+    .form-card h2 {
+      color: #bd7895;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      background: #fff4f7;
+      padding: 18px;
+      margin-bottom: 18px;
+      border-radius: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #98647b;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #e9c5d3;
+      border-radius: 10px;
+      background: white;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: 2px solid #e9a9c1;
+      border-color: #e9a9c1;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .primary-button,
+    .secondary-button {
+      display: inline-block;
+      padding: 13px 25px;
+      border: none;
+      border-radius: 25px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .primary-button {
+      background: #e99ab7;
+      color: white;
+    }
+
+    .secondary-button {
+      background: #c9e9d7;
+      color: #527d64;
+    }
+
+    .primary-button:hover,
+    .secondary-button:hover {
+      opacity: 0.8;
+    }
+
+    footer {
+      text-align: center;
+      color: #a77b8d;
+      padding: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .form-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <p class="eyebrow">🌷 FLOWER LANGUAGE 🌷</p>
+    <h1>お花の情報を編集</h1>
+    <p>大切なお花の情報を更新しましょう ♡</p>
+  </header>
+
+  <main class="form-container">
+    <section class="form-card">
+
+      <h2>🌸 登録内容の変更 🌸</h2>
+
+      <form action="/flowers/<%= flower.id %>/update" method="POST">
+
+        <div class="form-group">
+          <label for="name">🌷 花の名前</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            value="<%= flower.name %>"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="image">🖼️ 画像ファイル名</label>
+          <input
+            type="text"
+            id="image"
+            name="image"
+            value="<%= flower.image %>"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="language">💗 花言葉</label>
+          <input
+            type="text"
+            id="language"
+            name="language"
+            value="<%= flower.language %>"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="floweringMonths">🌼 開花時期</label>
+          <input
+            type="text"
+            id="floweringMonths"
+            name="floweringMonths"
+            value="<%= flower.floweringMonths %>"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="description">🌿 花の説明</label>
+          <textarea
+            id="description"
+            name="description"
+          ><%= flower.description %></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-button">
+            🌸 変更を保存する
+          </button>
+
+          <a
+            href="/flowers/<%= flower.id %>"
+            class="secondary-button"
+          >
+            詳細画面に戻る
+          </a>
+        </div>
+
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>♡ My Flower Language Book ♡</p>
+  </footer>
+
+</body>
+</html>

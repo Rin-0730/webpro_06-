@@ -1,35 +1,59 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= flower.name %> | 花言葉図鑑</title>
-  <link rel="stylesheet" href="/css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= flower.name %> | 花言葉図鑑</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <header>
-    <h1>花言葉図鑑</h1>
-    <p>花に込められた意味を紹介します。</p>
-  </header>
-  <main>
-    <section class="flower-detail">
-      <h2><%= flower.name %></h2>
-      <img class="flower-image"
-           src="/images/<%= flower.image %>"
-           alt="<%= flower.name %>のイラスト">
-      <div class="detail-information">
-        <h3>花言葉</h3>
-        <p><%= flower.language %></p>
-        <h3>花の特徴</h3>
-        <p><%= flower.description %></p>
-      </div>
-      <details class="flowering-period">
-        <summary>何月の花？</summary>
-        <p><%= flower.floweringMonths %></p>
-      </details>
-      <a class="back-button" href="/">花の一覧に戻る</a>
-    </section>
-  </main>
-  <footer><p>花言葉図鑑</p></footer>
+    <header>
+        <h1>花言葉図鑑</h1>
+        <p>花に込められた意味を紹介します。</p>
+    </header>
+
+    <main>
+        <section class="flower-detail">
+            <h2><%= flower.name %></h2>
+
+            <img class="flower-image"
+                 src="/images/<%= flower.image %>"
+                 alt="<%= flower.name %>のイラスト">
+
+            <div class="detail-information">
+                <h3>花言葉</h3>
+                <p><%= flower.language %></p>
+
+                <h3>花の特徴</h3>
+                <p><%= flower.description %></p>
+            </div>
+
+            <details class="flowering-period">
+                <summary>何月の花？</summary>
+                <p><%= flower.floweringMonths %></p>
+            </details>
+
+            <div class="flower-actions">
+                <a class="back-button"
+                   href="/flowers/<%= flower.id %>/edit">
+                    この花を編集する
+                </a>
+
+                <form action="/flowers/<%= flower.id %>/delete"
+                      method="POST"
+                      onsubmit="return confirm('この花を削除してもよろしいですか？');">
+                    <button type="submit" class="delete-button">
+                        この花を削除する
+                    </button>
+                </form>
+            </div>
+
+            <a class="back-button" href="/">
+                花の一覧に戻る
+            </a>
+        </section>
+    </main>
+
+    <footer><p>花言葉図鑑</p></footer>
 </body>
 </html>

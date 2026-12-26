@@ -50,20 +50,9 @@
             font-size: 35px;
         }
 
-        .star1 {
-            top: 25px;
-            left: 12%;
-        }
-
-        .star2 {
-            bottom: 25px;
-            right: 15%;
-        }
-
-        .star3 {
-            top: 30px;
-            right: 12%;
-        }
+        .star1 { top: 25px; left: 12%; }
+        .star2 { bottom: 25px; right: 15%; }
+        .star3 { top: 30px; right: 12%; }
 
         main {
             max-width: 1100px;
@@ -76,6 +65,29 @@
             font-size: 28px;
             margin-bottom: 35px;
             color: #398db8;
+        }
+
+        .register-area {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .register-button {
+            display: inline-block;
+            padding: 14px 32px;
+            background: #ffcf58;
+            color: #76551a;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 800;
+            border-radius: 30px;
+            box-shadow: 0 5px 0 #e9ae37;
+            transition: 0.2s;
+        }
+
+        .register-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 0 #e9ae37;
         }
 
         .tool-list {
@@ -113,6 +125,16 @@
             font-size: 19px;
             margin: 5px 0;
             color: #398db8;
+        }
+
+        .no-image {
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8abbd2;
+            font-size: 18px;
+            font-weight: 700;
         }
 
         .number {
@@ -164,27 +186,43 @@
     <main>
         <h2 class="section-title">🌟 ひみつ道具一覧 🌟</h2>
 
+        <div class="register-area">
+            <a class="register-button" href="/tools/create">
+                ＋ 新しいひみつ道具を登録する
+            </a>
+        </div>
+
         <div class="tool-list">
+            <%
+                const imageFiles = {
+                    'どこでもドア': 'dokodemo_door.png',
+                    'ビッグライト': 'big_light.png',
+                    'アンキパン': 'ankipan.png',
+                    'ほんやくコンニャク': 'honyaku_konnyaku.png',
+                    'タイムマシン': 'time_machine.png',
+                    'グルメテーブルかけ': 'gourmet_tablecloth.png',
+                    '分身ハンマー': 'bunshin_hammer.png',
+                    '取り寄せバッグ': 'toriyose_bag.png',
+                    '未来小切手帳': 'mirai_checkbook.png',
+                    '独裁スイッチ': 'dictator_switch.png'
+                };
+            %>
+
             <% tools.forEach(function(tool) { %>
                 <a class="tool-card" href="/tools/<%= tool.id %>">
 
                     <span class="number">NO. <%= tool.id %></span>
 
-                    <img
-                        src="/images/<%= [
-                            'dokodemo_door.png',
-                            'big_light.png',
-                            'ankipan.png',
-                            'honyaku_konnyaku.png',
-                            'time_machine.png',
-                            'gourmet_tablecloth.png',
-                            'bunshin_hammer.png',
-                            'toriyose_bag.png',
-                            'mirai_checkbook.png',
-                            'dictator_switch.png'
-                        ][tool.id - 1] %>"
-                        alt="<%= tool.name %>"
-                    >
+                    <% if (imageFiles[tool.name]) { %>
+                        <img
+                            src="/images/<%= imageFiles[tool.name] %>"
+                            alt="<%= tool.name %>"
+                        >
+                    <% } else { %>
+                        <div class="no-image">
+                            🌟 イラスト未登録 🌟
+                        </div>
+                    <% } %>
 
                     <h3><%= tool.name %></h3>
 

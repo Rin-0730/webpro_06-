@@ -11,9 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -50,15 +48,8 @@
             font-size: 30px;
         }
 
-        .star1 {
-            top: 20px;
-            left: 12%;
-        }
-
-        .star2 {
-            bottom: 15px;
-            right: 13%;
-        }
+        .star1 { top: 20px; left: 12%; }
+        .star2 { bottom: 15px; right: 13%; }
 
         main {
             max-width: 950px;
@@ -75,7 +66,6 @@
             margin-bottom: 30px;
         }
 
-        /* 画像のサイズを調整 */
         .image-card img {
             width: 100%;
             height: 350px;
@@ -124,6 +114,37 @@
             box-shadow: 0 9px 0 #e9ae37;
         }
 
+        /* 編集・削除ボタン */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 35px;
+        }
+
+        .action-button {
+            display: inline-block;
+            padding: 13px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .edit-button {
+            background: #a8e6cf;
+            color: #27664e;
+        }
+
+        .delete-button {
+            background: #ffb3b3;
+            color: #8b3030;
+        }
+
         footer {
             text-align: center;
             padding: 25px;
@@ -133,33 +154,22 @@
         }
 
         @media (max-width: 650px) {
-            header h1 {
-                font-size: 28px;
-            }
-
-            .image-card img {
-                height: 300px;
-            }
-
-            .info-card p {
-                font-size: 17px;
-            }
+            header h1 { font-size: 28px; }
+            .image-card img { height: 300px; }
+            .info-card p { font-size: 17px; }
         }
     </style>
 </head>
 
 <body>
-
     <header>
         <span class="decoration star1">⭐</span>
         <span class="decoration star2">✨</span>
-
         <h1><%= tool.name %></h1>
         <p>ひみつ道具図鑑</p>
     </header>
 
     <main>
-
         <%
             const imageFiles = {
                 'どこでもドア': 'dokodemo_door.png',
@@ -196,15 +206,28 @@
             <p><%= tool.usage %></p>
         </section>
 
+        <div class="action-buttons">
+            <a class="action-button edit-button"
+               href="/tools/<%= tool.id %>/edit">
+                ✏️ 編集する
+            </a>
+
+            <form action="/tools/<%= tool.id %>/delete"
+                  method="POST"
+                  onsubmit="return confirm('このひみつ道具を削除してもよろしいですか？');">
+                <button class="action-button delete-button" type="submit">
+                    🗑️ 削除する
+                </button>
+            </form>
+        </div>
+
         <a class="back-button" href="/">
             ★ ひみつ道具一覧に戻る
         </a>
-
     </main>
 
     <footer>
         ひみつ道具図鑑
     </footer>
-
 </body>
 </html>

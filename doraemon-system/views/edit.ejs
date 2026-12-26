@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ひみつ道具の編集</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            color: #34516a;
+            background:
+                radial-gradient(circle at 10% 20%, #ffffff 0 5px, transparent 6px),
+                radial-gradient(circle at 90% 35%, #ffffff 0 7px, transparent 8px),
+                #eaf8ff;
+            background-size: 65px 65px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 35px;
+            background: linear-gradient(135deg, #75cef5, #a6e3ff);
+            border-bottom: 9px solid #ffffff;
+        }
+
+        .header-icon {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #ffffff;
+            font-size: 32px;
+            font-weight: 800;
+            text-shadow: 3px 4px 0 #429ac5;
+        }
+
+        header p {
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+
+        main {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 40px 20px 65px;
+        }
+
+        .form-card {
+            background: #ffffff;
+            border: 4px solid #ffffff;
+            border-radius: 30px;
+            padding: 35px;
+            box-shadow: 0 8px 0 #c4e8f8, 0 15px 30px #70b9d522;
+        }
+
+        .pocket-decoration {
+            width: 100px;
+            height: 45px;
+            margin: 0 auto 20px;
+            background: #e95d75;
+            border: 4px solid #d94763;
+            border-radius: 8px 8px 30px 30px;
+            text-align: center;
+            color: white;
+            font-size: 23px;
+            line-height: 35px;
+        }
+
+        .form-card h2 {
+            text-align: center;
+            color: #398db8;
+            margin: 0 0 30px;
+            font-size: 22px;
+            overflow-wrap: anywhere;
+        }
+
+        .tool-name {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 7px 18px;
+            border-radius: 20px;
+            background: #fff4c9;
+            color: #9b7427;
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+            padding: 17px 19px;
+            background: #f2fbff;
+            border: 2px solid #d7effb;
+            border-radius: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: 800;
+            color: #398db8;
+            margin-bottom: 10px;
+        }
+
+        .form-group:nth-of-type(1) label::before {
+            content: "🔔 ";
+        }
+
+        .form-group:nth-of-type(2) label::before {
+            content: "📖 ";
+        }
+
+        .form-group:nth-of-type(3) label::before {
+            content: "✨ ";
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 2px solid #c8e8f7;
+            border-radius: 12px;
+            font: inherit;
+            color: #34495e;
+            background: #ffffff;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #65c5ed;
+            box-shadow: 0 0 0 4px #dff5ff;
+        }
+
+        .submit-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 30px;
+            background: #ffcf58;
+            color: #76551a;
+            font: inherit;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #e9ae37;
+            transition: .2s;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #e9ae37;
+        }
+
+        .back-button {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 0;
+            padding: 12px 28px;
+            background: #ffffff;
+            color: #398db8;
+            border: 2px solid #c8e8f7;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .back-button:hover {
+            background: #fff6d9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #75cef5;
+            color: #ffffff;
+            font-weight: 700;
+            border-top: 7px solid white;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 25px;
+            }
+
+            .form-card {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-icon">🔵 ⭐ 🔔 ⭐ 🔵</div>
+        <h1>ひみつ道具の編集</h1>
+        <p>道具の情報を未来仕様に更新しよう！</p>
+    </header>
+
+    <main>
+        <section class="form-card">
+            <div class="pocket-decoration">🔔</div>
+
+            <h2>
+                📖 編集する道具
+                <br>
+                <span class="tool-name"><%= tool.name %></span>
+            </h2>
+
+            <form action="/tools/<%= tool.id %>/update" method="POST">
+                <div class="form-group">
+                    <label for="name">道具の名前</label>
+                    <input type="text" id="name" name="name"
+                           value="<%= tool.name %>" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">道具の説明</label>
+                    <textarea id="description" name="description" required><%= tool.description %></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="usage">道具の使い方</label>
+                    <textarea id="usage" name="usage" required><%= tool.usage %></textarea>
+                </div>
+
+                <button class="submit-button" type="submit">
+                    ⭐ 変更を保存する ⭐
+                </button>
+            </form>
+        </section>
+
+        <a class="back-button" href="/tools/<%= tool.id %>">
+            🏠 詳細画面に戻る
+        </a>
+    </main>
+
+    <footer>
+        🔔 ひみつ道具図鑑 🔔
+    </footer>
+</body>
+</html>
